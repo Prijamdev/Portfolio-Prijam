@@ -3,7 +3,7 @@
 My personal portfolio: a student developer who learns best by building.
 It shows my current project, Avela, what I'm learning, and how to reach me.
 
-Live site: https://prijam.netlify.app/ (update this if the domain changes)
+Live site: https://privalk67.github.io/Portfolio-Prijam/ (update this if the domain changes)
 
 ## Tech
 
@@ -91,7 +91,7 @@ and set the output directory to the repo root.
 
 ## Before the first deploy
 
-- Set the real site address in `index.html` if it is not https://prijam.netlify.app/.
+- Set the real site address in `index.html` if it is not https://privalk67.github.io/Portfolio-Prijam/.
 - Check that `avela.png` and `avela-poster.png` are the images you want.
 
 ## Connect
