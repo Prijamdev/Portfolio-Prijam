@@ -191,22 +191,8 @@ if (hasGsap && !reduceMotion && introSection && introStage && introName && intro
       .to(introSub, { autoAlpha: 1, y: 0, duration: 0.4, ease: "power1.out" }, 0.35);
   });
 
+  // Phones: the name stays sharp and readable from the start; only the hint fades.
   introMedia.add("(max-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
-    window.gsap.set(introName, { scale: 1.18, filter: "blur(3px)", transformOrigin: "50% 40%" });
-
-    window.gsap.to(introName, {
-      scale: 1,
-      filter: "blur(0px)",
-      ease: "none",
-      scrollTrigger: {
-        trigger: introSection,
-        start: 0,
-        end: () => Math.round(window.innerHeight * 0.85),
-        scrub: 0.5,
-        invalidateOnRefresh: true
-      }
-    });
-
     window.gsap.to(introHint, {
       autoAlpha: 0,
       ease: "none",
@@ -439,18 +425,25 @@ const metaHTML = (p) => `
 const buildFallbackList = () => {
   if (projectsPin) projectsPin.hidden = true;
   if (!projectsFallback || !projectsFallbackList) return;
-  projectsFallbackList.innerHTML = `<ol class="projects-list">${PROJECTS.map((p) => `
+  projectsFallbackList.innerHTML = `<ol class="projects-list">${PROJECTS.map((p) => {
+    const shot = p.poster || (Array.isArray(p.images) ? p.images[0] : "");
+    return `
     <li>
+      ${shot ? `<figure class="projects-list-media"><img src="${shot}" alt="${p.name} preview" width="1600" height="1000" loading="lazy" decoding="async"></figure>` : ""}
       <h3>${p.name}</h3>
       <p class="p-summary">${p.summary}</p>
       <p class="p-story">${p.story}</p>
       ${metaHTML(p)}
       ${p.href ? `<p><a href="${p.href}">${hostOf(p.href)} ↗</a></p>` : `<p class="p-status">Coming soon</p>`}
-    </li>`).join("")}</ol>`;
+    </li>`;
+  }).join("")}</ol>`;
   projectsFallback.hidden = false;
 };
 
-const canRunDeck = hasGsap && !reduceMotion && projectsPin && projectsDeck && projectsPanels;
+// Phones get the simple list: the pinned card deck and its poster text are
+// too small to read on a phone screen.
+const phoneLayout = window.matchMedia("(max-width: 760px)").matches;
+const canRunDeck = hasGsap && !reduceMotion && !phoneLayout && projectsPin && projectsDeck && projectsPanels;
 
 if (!canRunDeck) {
   buildFallbackList();
