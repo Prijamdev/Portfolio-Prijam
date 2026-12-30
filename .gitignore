@@ -2,3 +2,5 @@
 .freebuff/
 .cloud-attachments/
 .DS_Store
+.vercel
+.env*
