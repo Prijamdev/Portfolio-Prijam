@@ -15,15 +15,19 @@ Live site: https://prijam.vercel.app/ (update this if the domain changes)
 ## Files
 
 ```
-index.html            Page content and meta tags
-style.css             All styles (Maker's Margin theme)
-script.js             Projects data, scroll animations, cursor effects
-glass-ambient.js      Canvas background (light, dust, glints)
-favicon.svg           Site icon
-avela.png             Avela home page screenshot (project card)
-avela-poster.png      Avela poster (project panel and social preview)
-.nojekyll             Tells GitHub Pages to serve the files as they are
-robots.txt            Allows search engines to crawl the site
+index.html                Home page: content, meta tags, JSON-LD structured data, FAQ
+projects/avela/index.html Avela project page (clean URL: /projects/avela/)
+404.html                  Not-found page (noindex)
+style.css                 All styles (Maker's Margin theme)
+script.js                 Projects data, scroll animations, cursor effects
+glass-ambient.js          Canvas background (light, dust, glints)
+favicon.svg               Site icon
+avela.png                 Avela home page screenshot (project card)
+avela-poster.png          Avela poster (project panel and social preview)
+robots.txt                Allows search engines to crawl the site and links the sitemap
+sitemap.xml               Lists the indexable pages
+llms.txt                  Short, factual overview for AI search tools
+.nojekyll                 Tells GitHub Pages to serve the files as they are
 ```
 
 ## Projects
@@ -41,6 +45,8 @@ All projects live in one `PROJECTS` array at the top of the projects section in
   images: ["my-project.png"], // card pictures, first one is the cover
   poster: "my-project-poster.png", // optional panel image
   href: "https://example.com",     // optional; empty string shows "Coming soon"
+  page: "/projects/my-project/",   // optional project page; add the page too
+  alt: "Descriptive alt text for the project image",
   label: "Visit",
   summary: "One line about the project.",
   story: "A short note on what it is and why you built it.",
@@ -93,6 +99,33 @@ and set the output directory to the repo root.
 
 - Set the real site address in `index.html` if it is not https://prijam.vercel.app/.
 - Check that `avela.png` and `avela-poster.png` are the images you want.
+
+## SEO, AEO and GEO
+
+The site has search and answer-engine metadata built in. Keep these in sync
+when the content changes:
+
+- `index.html`: title, meta description, canonical, Open Graph, Twitter card,
+  robots meta, and JSON-LD (`Person`, `WebSite`, `ProfilePage`,
+  `SoftwareApplication`, `FAQPage`).
+- `projects/avela/index.html`: its own title, description, canonical, social
+  metadata, and JSON-LD (`SoftwareApplication`, `BreadcrumbList`).
+- `sitemap.xml`: add a new `<url>` entry for every new indexable page.
+- `llms.txt`: update the page list, project notes and profile links.
+- `robots.txt`: allows all crawlers and points to the sitemap.
+- The visible FAQ answers must match the `FAQPage` JSON-LD answers.
+- `404.html` is `noindex` and is served automatically by Vercel for unknown paths.
+
+### Submit to search engines
+
+1. Google Search Console: add the property `https://prijam.vercel.app/`, verify
+   it with the HTML tag or DNS record, then submit
+   `https://prijam.vercel.app/sitemap.xml` under Sitemaps.
+2. Bing Webmaster Tools: add the site, verify it, then submit the same sitemap.
+3. Check the live pages with the Rich Results Test and the URL Inspection tool
+   before expecting any indexing or ranking.
+4. Analytics is not installed. Add it only if you choose a privacy-friendly tool
+   and add a consent notice where the law requires one.
 
 ## Connect
 

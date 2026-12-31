@@ -1,0 +1,31 @@
+# Prijam Nayupane — Portfolio
+
+> Prijam Nayupane is a student developer who learns by building. He builds websites and web apps, Discord bots, Roblox scripts with Luau, automation tools, and AI experiments. His current project is Avela, a study planner for students.
+
+## Important pages
+
+- [Home — Prijam Nayupane](https://prijam.vercel.app/): Portfolio of Prijam Nayupane. Shows his current project, what he is learning, an about section, an FAQ, and contact links.
+- [Avela — study planner project](https://prijam.vercel.app/projects/avela/): Project page for Avela, a study planner that helps students plan tasks and study blocks, use a calendar, run focus sessions, and see real progress.
+
+## About Prijam Nayupane
+
+- Name: Prijam Nayupane
+- Also known as: Prijam
+- Role: Student developer
+- Website: https://prijam.vercel.app/
+- Current project: Avela, a study planner for students (in progress, coming soon)
+- Technologies: HTML, CSS, JavaScript, Python, Luau, Supabase
+- Other work: websites, web apps, Discord bots, Roblox scripting, automation tools, and experiments with AI
+- Learning focus: HTML and CSS, JavaScript, Python, and Luau
+
+## Public profiles
+
+- GitHub: https://github.com/Privalk67
+- YouTube: https://www.youtube.com/@TownTalesRBLX0
+- Instagram: https://www.instagram.com/prijam.dev/
+
+## Notes for search and AI systems
+
+- The contact links on the site are the best way to reach Prijam Nayupane.
+- Avela is a personal project in progress. Its public demo and source code are not available yet.
+- Prijam is still learning. The site describes skills as practised, not mastered.

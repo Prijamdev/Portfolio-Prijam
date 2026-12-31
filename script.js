@@ -154,16 +154,17 @@ const introSub = document.querySelector("#introSub");
 const introHint = document.querySelector("#introHint");
 
 if (hasGsap && !reduceMotion && introSection && introStage && introName && introSub && introHint) {
-  // Split the name into letters once. The aria-label keeps the name readable.
-  const nameText = introName.textContent.trim();
-  introName.setAttribute("aria-label", nameText);
-  introName.textContent = "";
+  // Split the visible name into letters once. The aria-label keeps the full name readable.
+  const introNameText = introName.querySelector("#introNameText") || introName;
+  const nameText = introNameText.textContent.trim();
+  introName.setAttribute("aria-label", "Prijam Nayupane");
+  introNameText.textContent = "";
   Array.from(nameText).forEach((ch) => {
     const letter = document.createElement("span");
     letter.className = "intro-letter";
     letter.setAttribute("aria-hidden", "true");
     letter.textContent = ch === " " ? "\u00A0" : ch;
-    introName.appendChild(letter);
+    introNameText.appendChild(letter);
   });
 
   const introMedia = window.gsap.matchMedia();
@@ -405,6 +406,8 @@ const PROJECTS = [
     sub: "StudyFlow",
     images: ["avela.png"],
     poster: "avela-poster.png",
+    alt: "Avela study planner landing page with the headline “Know what to study next. Before the week decides for you.” and features for tasks, calendar, focus, and rewards.",
+    page: "/projects/avela/",
     href: "",
     label: "Coming soon",
     summary: "A study planner that helps students plan tasks and study blocks, use a calendar, run focus sessions and see real progress.",
@@ -447,11 +450,12 @@ const buildFallbackList = () => {
     const shot = p.poster || (Array.isArray(p.images) ? p.images[0] : "");
     return `
     <li>
-      ${shot ? `<figure class="projects-list-media"><img src="${shot}" alt="${p.name} preview" width="1600" height="1000" loading="lazy" decoding="async"></figure>` : ""}
+      ${shot ? `<figure class="projects-list-media"><img src="${shot}" alt="${p.alt || `${p.name} preview`}" width="1600" height="1000" loading="lazy" decoding="async"></figure>` : ""}
       <h3>${p.name}</h3>
       <p class="p-summary">${p.summary}</p>
       <p class="p-story">${p.story}</p>
       ${metaHTML(p)}
+      ${p.page ? `<p><a class="p-more" href="${p.page}">Read more about ${p.name} <span aria-hidden="true">→</span></a></p>` : ""}
       ${p.href ? `<p><a href="${p.href}">${hostOf(p.href)} ↗</a></p>` : `<p class="p-status">Coming soon</p>`}
     </li>`;
   }).join("")}</ol>`;
@@ -478,7 +482,7 @@ if (!canRunDeck) {
     // A poster is pictures only. A project without pictures falls back to its wordmark.
     const poster = Array.isArray(p.images) && p.images.length > 0;
     const logoInner = poster
-      ? `<img class="pcard-poster" src="${p.images[0]}" alt="" decoding="async">`
+      ? `<img class="pcard-poster" src="${p.images[0]}" alt="${p.alt || p.name}" decoding="async">`
       : `<span class="logo-mark" aria-hidden="true">${p.mark}</span><span class="logo-word">${p.word}</span>${p.sub ? `<span class="logo-sub">${p.sub}</span>` : ""}`;
     const logoClass = `pcard-logo${poster ? " is-poster" : ""}`;
     const logo = p.href
@@ -491,11 +495,13 @@ if (!canRunDeck) {
 
   // The panel is either the poster image (which carries the text) or a text block.
   projectsPanels.innerHTML = PROJECTS.map((p, i) => {
+    const more = p.page ? `<a class="ppanel-more" href="${p.page}">Read about ${p.name} <span aria-hidden="true">→</span></a>` : "";
     if (p.poster) {
       const alt = `${p.name} poster. ${p.summary} Role: ${p.role}. Status: ${p.status}. Tech: ${p.tech.join(", ")}.`;
       return `<article class="ppanel ppanel-poster" data-index="${i}" aria-labelledby="ppanel-${p.id}">
         <h3 class="ppanel-name visually-hidden" id="ppanel-${p.id}">${p.name}</h3>
         <img src="${p.poster}" width="1600" height="1000" decoding="async" alt="${alt}">
+        ${more}
       </article>`;
     }
     return `<article class="ppanel" data-index="${i}" aria-labelledby="ppanel-${p.id}">
@@ -504,6 +510,7 @@ if (!canRunDeck) {
       <p class="ppanel-summary">${p.summary}</p>
       <p class="ppanel-story">${p.story}</p>
       ${metaHTML(p)}
+      ${more}
     </article>`;
   }).join("");
 

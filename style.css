@@ -223,6 +223,8 @@ main, .site-footer { position: relative; z-index: 1; }
 .ppanel-meta { display: grid; grid-template-columns: auto auto 1fr; gap: 18px clamp(28px, 4vw, 52px); margin: 30px 0 0; padding-top: 20px; border-top: 1px solid var(--line); }
 .ppanel-meta dt { color: var(--muted); font: 500 .66rem/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; }
 .ppanel-meta dd { margin: 7px 0 0; color: var(--text); font-size: .96rem; line-height: 1.5; }
+.project-page .ppanel-meta { grid-template-columns: 1fr 1fr; }
+.project-page .ppanel-meta > div:last-child { grid-column: 1 / -1; }
 
 .projects-hint { position: absolute; right: 0; bottom: 26px; left: 0; display: flex; justify-content: center; gap: 16px; margin: 0; color: var(--muted); font: 500 .68rem/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; pointer-events: none; }
 .projects-hint i { color: var(--accent); font-style: normal; }
@@ -285,6 +287,50 @@ body.is-visiting .glass-lens { opacity: 0 !important; }
 .about-copy > p { max-width: 62ch; margin: 0 0 22px; color: var(--text-body); }
 .about-copy > .about-lede { margin-bottom: 26px; color: var(--text); font-size: clamp(1.2rem, 1.9vw, 1.5rem); line-height: 1.55; }
 .about-copy > .about-closing { margin: 38px 0 0; color: var(--muted); font: 500 1.05rem/1.5 var(--display); letter-spacing: -.01em; }
+.about-copy > p:not(.project-actions) a { color: var(--accent); text-decoration: underline; text-decoration-color: rgba(255, 179, 71, .4); text-underline-offset: 4px; }
+.about-copy > p:not(.project-actions) a:hover { color: var(--accent-hover); }
+
+/* ---------- FAQ ---------- */
+
+.faq-layout { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(40px, 8vw, 120px); }
+.faq-layout .section-heading { margin: 0; align-self: start; }
+.faq-list { border-top: 1px solid var(--line); }
+.faq-item { padding: 24px 0; border-bottom: 1px solid var(--line); }
+.faq-item h3 { margin: 0; font: 700 clamp(1.2rem, 1.9vw, 1.5rem)/1.25 var(--display); letter-spacing: -.025em; }
+.faq-item p { max-width: 62ch; margin: 10px 0 0; color: var(--text-body); }
+.faq-item p a { color: var(--accent); text-decoration: underline; text-decoration-color: rgba(255, 179, 71, .4); text-underline-offset: 4px; }
+.faq-item p a:hover { color: var(--accent-hover); }
+
+/* ---------- Project page, buttons, 404 ---------- */
+
+.project-hero { padding-top: clamp(48px, 7vw, 88px); }
+.breadcrumb { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: clamp(26px, 4vw, 44px); color: var(--muted); font: 500 .72rem/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+.breadcrumb a { color: var(--muted); transition: color .18s ease; }
+.breadcrumb a:hover { color: var(--accent); }
+.breadcrumb span[aria-hidden] { color: var(--line); }
+.project-heading { margin-bottom: clamp(30px, 4vw, 48px); }
+.project-title { margin: 18px 0 0; font: 700 clamp(3.4rem, 8vw, 6.8rem)/.95 var(--display); letter-spacing: -.065em; }
+.project-figure { margin: 0; }
+.project-figure img { width: 100%; height: auto; border: 1px solid var(--glass-line); border-radius: 10px; background: #0e1118; box-shadow: 0 26px 64px rgba(0, 0, 0, .42); }
+.project-figure figcaption { margin-top: 14px; color: var(--muted); font-size: .84rem; }
+.project-tech { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.project-tech li { padding: 14px 0; border-bottom: 1px solid var(--line); color: var(--text-body); }
+.project-tech strong { color: var(--text); }
+.project-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 26px 0 0 !important; }
+.project-button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 20px; border: 1px solid var(--accent); background: var(--accent); color: var(--on-accent); font: 600 .78rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; transition: background .18s ease, border-color .18s ease, color .18s ease, transform .18s ease; }
+.project-button:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.project-button:active { transform: scale(.96); }
+.project-button.is-quiet { background: rgba(255, 255, 255, .06); border-color: var(--glass-line); color: var(--text); }
+.project-button.is-quiet:hover { border-color: var(--accent); color: var(--accent); background: rgba(255, 255, 255, .08); }
+.ppanel-more { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; color: var(--accent); font: 500 .72rem/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; pointer-events: auto; }
+.ppanel-more:hover { color: var(--accent-hover); }
+.ppanel-more span { transition: transform .2s ease; }
+.ppanel-more:hover span { transform: translateX(3px); }
+.error-page { display: grid; place-items: center; min-height: 100svh; padding: calc(var(--header-height) + 24px) 0 40px; }
+.error-shell { max-width: 640px; }
+.error-shell h1 { margin: 18px 0 0; font: 700 clamp(2.6rem, 8vw, 4.8rem)/.98 var(--display); letter-spacing: -.06em; }
+.error-copy { margin: 18px 0 0; color: var(--text-body); }
+.error-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 
 /* ---------- Contact + footer ---------- */
 
@@ -328,6 +374,7 @@ body.is-visiting .glass-lens { opacity: 0 !important; }
   .mobile-nav[open] nav a:nth-child(2) { animation-delay: .05s; }
   .mobile-nav[open] nav a:nth-child(3) { animation-delay: .1s; }
   .mobile-nav[open] nav a:nth-child(4) { animation-delay: .15s; }
+  .mobile-nav[open] nav a:nth-child(5) { animation-delay: .2s; }
   .mobile-nav[open] summary i { transition: transform .22s ease; }
   .contact-links a, .projects-list a { -webkit-tap-highlight-color: transparent; }
   .contact-links a:active, .projects-list a:active { color: var(--accent); }
@@ -358,7 +405,8 @@ body.is-visiting .glass-lens { opacity: 0 !important; }
   .projects-deck { width: min(460px, 86vw); }
   .ppanel-name { font-size: clamp(2.4rem, 10vw, 3.4rem); }
   .ppanel-meta { grid-template-columns: 1fr 1fr; }
-  .about-layout, .contact-layout { grid-template-columns: 1fr; gap: 40px; }
+  .about-layout, .faq-layout, .contact-layout { grid-template-columns: 1fr; gap: 40px; }
+  .project-title { font-size: clamp(3.2rem, 15vw, 5rem); }
   .contact-layout { align-items: start; }
   .contact-links a { min-height: 56px; align-items: center; }
   .to-top { justify-content: center; width: 44px; height: 44px; padding: 0; }
