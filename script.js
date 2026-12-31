@@ -191,8 +191,26 @@ if (hasGsap && !reduceMotion && introSection && introStage && introName && intro
       .to(introSub, { autoAlpha: 1, y: 0, duration: 0.4, ease: "power1.out" }, 0.35);
   });
 
-  // Phones: the name stays sharp and readable from the start; only the hint fades.
+  // Phones: the name stays sharp and readable. The letters rise in once,
+  // then the hint fades as the page scrolls.
   introMedia.add("(max-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
+    const letters = introName.querySelectorAll(".intro-letter");
+    window.gsap.from(letters, {
+      autoAlpha: 0,
+      y: 42,
+      duration: 0.75,
+      ease: "power3.out",
+      stagger: 0.045,
+      delay: 0.1
+    });
+    window.gsap.from(introSub, {
+      autoAlpha: 0,
+      y: 18,
+      duration: 0.7,
+      ease: "power2.out",
+      delay: 0.45,
+      clearProps: "transform"
+    });
     window.gsap.to(introHint, {
       autoAlpha: 0,
       ease: "none",
@@ -744,6 +762,37 @@ if (hasGsap && !reduceMotion) {
     const links = [...contactLayout.querySelectorAll(".contact-links a")];
     reveal(links, contactLayout.querySelector(".contact-links"), { y: 18, duration: 0.7, stagger: 0.07, delay: 0.1 });
   }
+}
+
+/* ==========================================================================
+   Phone project list: each entry rises in as it scrolls into view, and its
+   picture settles from a slight zoom. The phone layout uses this list in
+   place of the pinned deck. Off for reduced motion.
+   ========================================================================== */
+if (hasGsap && !reduceMotion && phoneLayout && projectsFallbackList) {
+  window.gsap.from(projectsFallbackList.querySelectorAll(".projects-list-media"), {
+    autoAlpha: 0,
+    y: 30,
+    duration: 0.8,
+    ease: "power3.out",
+    scrollTrigger: { trigger: projectsFallbackList, start: "top 88%" }
+  });
+  window.gsap.from(projectsFallbackList.querySelectorAll(".projects-list-media img"), {
+    scale: 1.12,
+    duration: 1.2,
+    ease: "power2.out",
+    scrollTrigger: { trigger: projectsFallbackList, start: "top 88%" }
+  });
+  projectsFallbackList.querySelectorAll(".projects-list > li > :not(.projects-list-media)").forEach((el, i) => {
+    window.gsap.from(el, {
+      autoAlpha: 0,
+      y: 22,
+      duration: 0.7,
+      ease: "power3.out",
+      delay: (i % 6) * 0.05,
+      scrollTrigger: { trigger: el, start: "top 90%", toggleActions: "play none none none" }
+    });
+  });
 }
 
 /* ---------- Measure again once fonts and images are ready ---------- */

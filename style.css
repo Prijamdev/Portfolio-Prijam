@@ -311,6 +311,11 @@ body.is-visiting .glass-lens { opacity: 0 !important; }
   .work-entry { grid-template-columns: minmax(0, 1.1fr) minmax(250px, .9fr); gap: 38px; }
 }
 
+@keyframes menu-in {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: none; }
+}
+
 @media (max-width: 760px) {
   :root { --gutter: 24px; --header-height: 64px; --section-space: 88px; }
   .glass-frame { inset: 5px; border-width: 3px; border-radius: 6px; }
@@ -319,6 +324,15 @@ body.is-visiting .glass-lens { opacity: 0 !important; }
   .mobile-nav summary { min-height: 44px; padding: 12px; }
   .mobile-nav nav { position: fixed; top: var(--header-height); right: var(--gutter); left: var(--gutter); width: auto; padding: 4px 18px; background: rgba(14, 18, 26, .97); border-top: 0; box-shadow: 0 24px 50px rgba(0, 0, 0, .45); }
   .mobile-nav nav a { display: flex; align-items: center; min-height: 52px; padding: 0; font-size: 1.05rem; }
+  .mobile-nav[open] nav a { animation: menu-in .32s cubic-bezier(.2, .8, .2, 1) both; }
+  .mobile-nav[open] nav a:nth-child(2) { animation-delay: .05s; }
+  .mobile-nav[open] nav a:nth-child(3) { animation-delay: .1s; }
+  .mobile-nav[open] nav a:nth-child(4) { animation-delay: .15s; }
+  .mobile-nav[open] summary i { transition: transform .22s ease; }
+  .contact-links a, .projects-list a { -webkit-tap-highlight-color: transparent; }
+  .contact-links a:active, .projects-list a:active { color: var(--accent); }
+  .to-top { transition: opacity .2s ease, transform .2s ease, visibility .2s, border-color .18s ease, color .18s ease; }
+  .to-top:active { transform: scale(.94); }
   .site-header .wordmark { padding: 11px 0; margin: -11px 0; }
   .to-top { right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); }
   .intro-shell { justify-content: flex-start; padding-top: clamp(64px, 13vh, 120px); padding-bottom: 100px; }
