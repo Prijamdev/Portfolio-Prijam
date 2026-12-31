@@ -129,7 +129,7 @@ when the content changes:
 
 ## Connect
 
-- GitHub: https://github.com/Privalk67
+- GitHub: https://github.com/Prijamdev
 - YouTube: https://www.youtube.com/@TownTalesRBLX0
 - Instagram: https://www.instagram.com/prijam.dev/
 
