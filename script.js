@@ -157,7 +157,7 @@ if (hasGsap && !reduceMotion && introSection && introStage && introName && intro
   // Split the visible name into letters once. The aria-label keeps the full name readable.
   const introNameText = introName.querySelector("#introNameText") || introName;
   const nameText = introNameText.textContent.trim();
-  introName.setAttribute("aria-label", "Prijam Nayupane");
+  introName.setAttribute("aria-label", "Prijam Nyaupane");
   introNameText.textContent = "";
   Array.from(nameText).forEach((ch) => {
     const letter = document.createElement("span");

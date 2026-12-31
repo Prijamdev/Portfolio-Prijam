@@ -23,7 +23,8 @@ script.js                 Projects data, scroll animations, cursor effects
 glass-ambient.js          Canvas background (light, dust, glints)
 favicon.svg               Site icon
 avela.png                 Avela home page screenshot (project card)
-avela-poster.png          Avela poster (project panel and social preview)
+avela-poster.png          Avela poster (project panel)
+portfolio-og.png          Social preview image for the home page (1200×630)
 robots.txt                Allows search engines to crawl the site and links the sitemap
 sitemap.xml               Lists the indexable pages
 llms.txt                  Short, factual overview for AI search tools
@@ -98,7 +99,7 @@ and set the output directory to the repo root.
 ## Before the first deploy
 
 - Set the real site address in `index.html` if it is not https://prijam.vercel.app/.
-- Check that `avela.png` and `avela-poster.png` are the images you want.
+- Check that `avela.png`, `avela-poster.png` and `portfolio-og.png` are the images you want.
 
 ## SEO, AEO and GEO
 
