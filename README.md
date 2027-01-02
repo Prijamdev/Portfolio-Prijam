@@ -21,7 +21,11 @@ projects/avela/index.html Avela project page (clean URL: /projects/avela/)
 style.css                 All styles (Maker's Margin theme)
 script.js                 Projects data, scroll animations, cursor effects
 glass-ambient.js          Canvas background (light, dust, glints)
-favicon.svg               Site icon
+favicon.svg               Site icon (vector)
+favicon.ico               Site icon (16, 32 and 48 px) for browsers and search engines
+favicon-32x32.png         Site icon (32 px PNG)
+favicon-192x192.png       Site icon (192 px PNG, for Android and manifests)
+apple-touch-icon.png      Site icon (180 px PNG, for iOS home screen)
 avela.png                 Avela home page screenshot (project card)
 avela-poster.png          Avela poster (project panel)
 portfolio-og.png          Social preview image for the home page (1200×630)
